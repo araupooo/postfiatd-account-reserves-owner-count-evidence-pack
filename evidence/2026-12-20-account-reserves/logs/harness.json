@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "actual": {
+        "0": 10000000,
+        "1": 12000000,
+        "5": 20000000
+      },
+      "case": "account_reserve_formula",
+      "expected": {
+        "0": 10000000,
+        "1": 12000000,
+        "5": 20000000
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "insufficient-reserve",
+        "ok"
+      ],
+      "case": "insufficient_reserve",
+      "expected": [
+        "insufficient-reserve",
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "locked_extra_xrp": 20,
+        "owners10_reserve_xrp": 30
+      },
+      "case": "owner_count_inflation",
+      "expected": {
+        "locked_extra_xrp": 20,
+        "owners10_reserve_xrp": 30
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "after_spike": 60,
+        "before": 20,
+        "spendable_25": 0
+      },
+      "case": "reserve_spike_locking",
+      "expected": {
+        "after_spike": 60,
+        "before": 20,
+        "spendable_25": 0
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "duplicate-rejected",
+        "created"
+      ],
+      "case": "duplicate_object_creation",
+      "expected": [
+        "duplicate-rejected",
+        "created"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "valid",
+        "expired"
+      ],
+      "case": "expired_last_ledger_sequence",
+      "expected": [
+        "valid",
+        "expired"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "case": "amendment_blocked",
+      "expected": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}
