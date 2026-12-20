@@ -1,0 +1,105 @@
+$ git clone <staged pack> && cd evidence/2026-12-20-account-reserves
+$ python3 harness/model.py
+HARNESS PASS: all cases passed
+{
+  "cases": [
+    {
+      "actual": {
+        "0": 10000000,
+        "1": 12000000,
+        "5": 20000000
+      },
+      "case": "account_reserve_formula",
+      "expected": {
+        "0": 10000000,
+        "1": 12000000,
+        "5": 20000000
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "insufficient-reserve",
+        "ok"
+      ],
+      "case": "insufficient_reserve",
+      "expected": [
+        "insufficient-reserve",
+        "ok"
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "locked_extra_xrp": 20,
+        "owners10_reserve_xrp": 30
+      },
+      "case": "owner_count_inflation",
+      "expected": {
+        "locked_extra_xrp": 20,
+        "owners10_reserve_xrp": 30
+      },
+      "pass": true
+    },
+    {
+      "actual": {
+        "after_spike": 60,
+        "before": 20,
+        "spendable_25": 0
+      },
+      "case": "reserve_spike_locking",
+      "expected": {
+        "after_spike": 60,
+        "before": 20,
+        "spendable_25": 0
+      },
+      "pass": true
+    },
+    {
+      "actual": [
+        "duplicate-rejected",
+        "created"
+      ],
+      "case": "duplicate_object_creation",
+      "expected": [
+        "duplicate-rejected",
+        "created"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "valid",
+        "expired"
+      ],
+      "case": "expired_last_ledger_sequence",
+      "expected": [
+        "valid",
+        "expired"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "case": "amendment_blocked",
+      "expected": [
+        "rpcAMENDMENT_BLOCKED",
+        "ok"
+      ],
+      "pass": true
+    }
+  ],
+  "overall_pass": true
+}
+exit:0
+$ sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+logs/harness.json: OK
+logs/harness.log: OK
+CLEAN CLONE PASS (local staged clone; CI repeats from public repo at exact commit)
+--- manifest regenerated after transcript to cover it; CI verifies final manifest from public clean clone ---
